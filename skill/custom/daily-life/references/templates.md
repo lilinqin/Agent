@@ -75,6 +75,31 @@ tags: []
 
 ---
 
+## 派生综合模板（synthesis）
+
+```markdown
+---
+date: {{date}}
+type: synthesis
+status: raw
+tags: []
+---
+
+# {{title}}
+
+> 这是派生内容，不是新的原话。
+
+## 条目
+
+- 
+
+## 还悬着的地方
+
+- 
+```
+
+---
+
 ## 决策模板（decision）
 
 ```markdown

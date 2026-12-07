@@ -54,6 +54,7 @@ daily-life/
 | 有理由的选择（选了 A 不选 B） | `<主题>/<标题>.md` | decision |
 | 我问 AI 的问题和答案要点 | `<主题>/问答-<短标题>.md` | qa |
 | 某个项目的最新状态 | `<主题>/README.md` | project |
+| 把某个主题的条目串起来、指出还没想清楚的地方 | `<主题>/<名称>.md` | synthesis |
 | 说不清放哪 / 用户说先存着 | `inbox/YYYY-MM-DD.md` | inbox |
 
 判断口诀：**想搜回来 → insights；想留住一个理由 → decisions；只是今天的事 → journal。**
@@ -65,7 +66,7 @@ daily-life/
 ```yaml
 ---
 date: {{date}}
-type: journal            # journal | insight | decision | qa | review | project | inbox
+type: journal            # journal | insight | decision | qa | synthesis | review | project | inbox
 status: raw              # 取值随 type 变化；insight 默认 raw
 tags: []
 related: []
@@ -211,6 +212,18 @@ tags: []
 ```
 
 问题逐字保留；答案压成 3-5 条要点，不复述全文。
+
+---
+
+## 原话与派生分层
+
+**用户说的话一个字都不改**，只进 `insight` / `decision` / `qa`。
+
+你自己推出来的东西——把条目串成链、指出还没想清楚的地方、关联到书单——
+**单独写成 `type: synthesis` 的文件**，放在同一个主题目录下，开头写一行「这是派生内容」，
+并且不要写进用户的原话文件里。
+
+触发时机：用户要求梳理/总结某个主题，或一个主题的条目多到需要串联时。
 
 ---
 
