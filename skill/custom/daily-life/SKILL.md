@@ -19,38 +19,40 @@ description: 工作生活日常记录助手。通过引导式对话帮助记录�
 都找不到时，问一句「心得库根目录在哪？」，不要猜，也不要新建。
 所有写入路径一律相对根目录表达。
 
-## 目录结构与文件命名
+## 两个轴与文件命名
 
-v2 原则：**目录只管时间，主题靠标签和索引，进度靠状态。**
+**文件夹 = 主题；frontmatter 的 type = 记录种类。**
+
+- 根目录下的一级子目录就是**主题**（`短视频/`、`方法论/`、`agent/`…），同主题的放一起。
+- `journal/` `review/` `inbox/` `templates/` `scripts/` `archive/` 是**功能目录**，按性质固定。
+- 一个文件只放一个主主题；跨主题的关联写 `tags`，不复制文件。
 
 ```
 daily-life/
-├── journal/            # 每天一份，唯一必写入口
+├── 短视频/               # 主题目录：同主题的条目都在这里
+│   ├── YYYY-MM-DD-<标题>.md
+│   └── README.md          # 该主题的索引页（type: project）
+├── journal/             # 每天一份，唯一必写入口（时间轴）
 │   └── YYYY/MM/YYYY-MM-DD.md
-├── insights/           # 值得回头看的心得，一条一个文件
-│   └── YYYY/YYYY-MM-DD-slug.md
-├── decisions/          # 决策记录：当时为什么这么选
-│   └── YYYY/YYYY-MM-DD-slug.md
-├── projects/           # 项目脉络：一个项目一页
-│   └── slug/README.md
-├── review/             # 周 / 月 / 季回顾（跨领域）
+├── review/              # 周 / 月 / 季回顾（时间轴）
 │   └── YYYY/YYYY-W##-周回顾.md
-├── inbox/              # 懒得分类时的兜底，周末清
+├── inbox/               # 懒得分类时的兜底，周末清
 │   └── YYYY-MM-DD.md
-├── templates/          # 模板
-├── scripts/index.py    # 索引与检索
-└── archive/            # v1 旧结构，只读不改
+├── templates/           # 模板
+├── scripts/index.py     # 索引与检索
+└── archive/             # 旧结构，只读不改
 ```
 
 ## 写入分流（先定写哪，再聊内容）
 
-| 用户说的内容 | 写到哪 |
-|--------------|--------|
-| 今天发生的事 | `journal/YYYY/MM/YYYY-MM-DD.md`，三段：工作 / 生活 / 想法 |
-| 想单独留一个观点、灵感、认知 | `insights/YYYY/YYYY-MM-DD-slug.md`，一条一文件 |
-| 有理由的选择（选了 A 不选 B） | `decisions/YYYY/YYYY-MM-DD-slug.md` |
-| 某个项目的最新状态 | `projects/<slug>/README.md` 的「现在到哪一步了」 |
-| 说不清放哪 / 用户说先存着 | `inbox/YYYY-MM-DD.md` |
+| 用户说的内容 | 写到哪 | type |
+|--------------|--------|------|
+| 今天发生的事 | `journal/YYYY/MM/YYYY-MM-DD.md`，三段：工作 / 生活 / 想法 | journal |
+| 想单独留一个观点、灵感、认知 | `<主题>/YYYY-MM-DD-<标题>.md` | insight |
+| 有理由的选择（选了 A 不选 B） | `<主题>/YYYY-MM-DD-<标题>.md` | decision |
+| 我问 AI 的问题和答案要点 | `<主题>/问答-YYYY-MM-DD-<短标题>.md` | qa |
+| 某个项目的最新状态 | `<主题>/README.md` | project |
+| 说不清放哪 / 用户说先存着 | `inbox/YYYY-MM-DD.md` | inbox |
 
 判断口诀：**想搜回来 → insights；想留住一个理由 → decisions；只是今天的事 → journal。**
 
@@ -61,7 +63,7 @@ daily-life/
 ```yaml
 ---
 date: {{date}}
-type: journal            # journal | insight | decision | review | project | inbox
+type: journal            # journal | insight | decision | qa | review | project | inbox
 status: raw              # 取值随 type 变化；insight 默认 raw
 tags: []
 related: []
@@ -117,8 +119,9 @@ related: []
 
 1. 只是今天发生的事 → 一份 `journal/YYYY/MM/YYYY-MM-DD.md`（工作 / 生活 / 想法 三段）
 2. 同一天既有工作又有生活 → **仍然只有一份 journal**，分两段写，不拆文件
-3. 值得单独留存的观点 → 额外写一份 `insights/`，一条一文件
-4. 有理由的选择 → 额外写一份 `decisions/`
+3. 值得单独留存的观点 → 额外写一份 `<主题>/YYYY-MM-DD-<标题>.md`（type: insight）
+4. 有理由的选择 → 额外写一份 `<主题>/YYYY-MM-DD-<标题>.md`（type: decision）
+5. 用户要沉淀「我问 AI 的问题和答案」→ 写 `<主题>/问答-YYYY-MM-DD-<短标题>.md`（type: qa）
 5. 拿不准 → `inbox/YYYY-MM-DD.md`，并在回复里告诉用户下周可以整理
 
 ### 第五步：引导对话
@@ -182,6 +185,33 @@ python3 scripts/index.py
 
 ---
 
+## 问答记录（type: qa）
+
+用户问完 AI 后想把「我问的问题 + 答案」沉淀下来时使用。格式固定三段：
+
+```markdown
+---
+date: {{date}}
+type: qa
+status: raw
+tags: []
+---
+
+# {{title}}
+
+## 我问的
+
+（问题原文）
+
+## 答案要点
+
+- （3-5 条简洁要点）
+```
+
+问题逐字保留；答案压成 3-5 条要点，不复述全文。
+
+---
+
 ## 周/月回顾
 
 读取 `references/review-guide.md`，按照其中流程引导用户完成周/月回顾。
@@ -210,7 +240,7 @@ python3 scripts/index.py
 
 ### 如何与历史信息联系
 
-写入前先读取最近 3 天的记录（`journal/` 与 `insights/`），判断：
+写入前先读取最近 3 天的记录（`journal/` 与各主题目录），判断：
 - 今天的事是否延续了之前的某个方向？→ 在记录中注明"延续 XX-XX 的探索"
 - 今天的认知是否更新/推翻了之前的判断？→ 注明"与 XX-XX 记录的观点有出入"
 - 是新开始的方向？→ 正常记录，无需关联
@@ -230,4 +260,4 @@ python3 scripts/index.py
 
    用户可以将被过滤的内容捞回，说"把 XX 也加进去"即可。
 
-5. 用户确认后写入：`journal/` 一条；值得单独留存的另写 `insights/`（**status 一律 `raw`**）。
+5. 用户确认后写入：`journal/` 一条；值得单独留存的另写主题目录（**status 一律 `raw`**）。

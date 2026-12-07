@@ -52,6 +52,29 @@ related: []
 
 ---
 
+## 问答模板（qa）
+
+```markdown
+---
+date: {{date}}
+type: qa
+status: raw
+tags: []
+---
+
+# {{title}}
+
+## 我问的
+
+（问题原文）
+
+## 答案要点
+
+- 
+```
+
+---
+
 ## 决策模板（decision）
 
 ```markdown
