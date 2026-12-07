@@ -26,11 +26,13 @@ description: 工作生活日常记录助手。通过引导式对话帮助记录�
 - 根目录下的一级子目录就是**主题**（`短视频/`、`方法论/`、`agent/`…），同主题的放一起。
 - `journal/` `review/` `inbox/` `templates/` `scripts/` `archive/` 是**功能目录**，按性质固定。
 - 一个文件只放一个主主题；跨主题的关联写 `tags`，不复制文件。
+- **主题文件名不带日期**（能直接归类的就不需要时间）：日期只写 frontmatter 的 `date:`；
+  只有 `journal/` 和 `review/` 是时间流，文件名里保留日期。
 
 ```
 daily-life/
 ├── 短视频/               # 主题目录：同主题的条目都在这里
-│   ├── YYYY-MM-DD-<标题>.md
+│   ├── <标题>.md
 │   └── README.md          # 该主题的索引页（type: project）
 ├── journal/             # 每天一份，唯一必写入口（时间轴）
 │   └── YYYY/MM/YYYY-MM-DD.md
@@ -48,9 +50,9 @@ daily-life/
 | 用户说的内容 | 写到哪 | type |
 |--------------|--------|------|
 | 今天发生的事 | `journal/YYYY/MM/YYYY-MM-DD.md`，三段：工作 / 生活 / 想法 | journal |
-| 想单独留一个观点、灵感、认知 | `<主题>/YYYY-MM-DD-<标题>.md` | insight |
-| 有理由的选择（选了 A 不选 B） | `<主题>/YYYY-MM-DD-<标题>.md` | decision |
-| 我问 AI 的问题和答案要点 | `<主题>/问答-YYYY-MM-DD-<短标题>.md` | qa |
+| 想单独留一个观点、灵感、认知 | `<主题>/<标题>.md` | insight |
+| 有理由的选择（选了 A 不选 B） | `<主题>/<标题>.md` | decision |
+| 我问 AI 的问题和答案要点 | `<主题>/问答-<短标题>.md` | qa |
 | 某个项目的最新状态 | `<主题>/README.md` | project |
 | 说不清放哪 / 用户说先存着 | `inbox/YYYY-MM-DD.md` | inbox |
 
@@ -119,9 +121,9 @@ related: []
 
 1. 只是今天发生的事 → 一份 `journal/YYYY/MM/YYYY-MM-DD.md`（工作 / 生活 / 想法 三段）
 2. 同一天既有工作又有生活 → **仍然只有一份 journal**，分两段写，不拆文件
-3. 值得单独留存的观点 → 额外写一份 `<主题>/YYYY-MM-DD-<标题>.md`（type: insight）
-4. 有理由的选择 → 额外写一份 `<主题>/YYYY-MM-DD-<标题>.md`（type: decision）
-5. 用户要沉淀「我问 AI 的问题和答案」→ 写 `<主题>/问答-YYYY-MM-DD-<短标题>.md`（type: qa）
+3. 值得单独留存的观点 → 额外写一份 `<主题>/<标题>.md`（type: insight）
+4. 有理由的选择 → 额外写一份 `<主题>/<标题>.md`（type: decision）
+5. 用户要沉淀「我问 AI 的问题和答案」→ 写 `<主题>/问答-<短标题>.md`（type: qa）
 5. 拿不准 → `inbox/YYYY-MM-DD.md`，并在回复里告诉用户下周可以整理
 
 ### 第五步：引导对话
