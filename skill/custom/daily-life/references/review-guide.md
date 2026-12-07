@@ -8,24 +8,27 @@
 
 ### 准备工作
 
-先读取本周（周一到今天）**三个分类**下的日记文件：
+先取出本周（周一到今天）的记录。优先用脚本拿素材，再补读：
 
 ```bash
-# 获取本周日期范围
-# 依次 Glob 读取：
-life/YYYY/MM/YYYY-MM-{周一到今天}.md
-work/YYYY/MM/YYYY-MM-{周一到今天}.md
-notes/YYYY/MM/YYYY-MM-{周一到今天}.md
+python3 scripts/index.py --week YYYY-W##
+```
+
+脚本会把本周 `journal/` 与 `insights/` 的内容汇总打印出来；如果脚本不可用，则直接读取：
+
+```
+journal/YYYY/MM/YYYY-MM-{周一到今天}.md
+insights/YYYY/YYYY-MM-DD-*.md
 ```
 
 合并提取关键内容摘要：
 - 工作上做了哪些事
 - 生活上有哪些记录
-- notes 里有没有值得提的洞察
+- insights 里有没有值得提的洞察
 - 出现频率高的情绪或关键词
 - 有没有提到卡住/没解决的问题
 
-基于实际记录来引导对话，而不是凭空问问题。让用户感受到"Claude 真的看了我写的东西"。
+基于实际记录来引导对话，而不是凭空问问题。让用户感受到"AI 真的看了我写的东西"。
 
 ### 引导流程
 
@@ -51,12 +54,7 @@ notes/YYYY/MM/YYYY-MM-{周一到今天}.md
 
 ### 输出格式
 
-基于 `templates/weekly-review.md`，填充后写入对应分类目录：
-- `life/YYYY/MM/YYYY-W{周数}-周回顾.md`
-- `work/YYYY/MM/YYYY-W{周数}-周回顾.md`
-- `notes/YYYY/MM/YYYY-W{周数}-周回顾.md`
-
-周回顾归入该周跨越天数最多的月份目录。
+基于 `templates/weekly-review.md`，填充后写入 `review/YYYY/YYYY-W##-周回顾.md`（一份，不再按工作生活分开）。
 
 ---
 
@@ -64,19 +62,15 @@ notes/YYYY/MM/YYYY-MM-{周一到今天}.md
 
 ### 准备工作
 
-先读取本月所有周回顾文件（三个分类都读）：
-
-```
-{分类}/YYYY/MM/YYYY-W*-周回顾.md   # life / work / notes
-```
-
-如果某周没有周回顾文件，读取该周对应的日记文件补充。合并提取：
+先读取本月的周回顾文件（`review/YYYY/YYYY-W*-周回顾.md`）。
+如果某周没有周回顾文件，读取该周的 journal 文件补充。合并提取：
 - 每周的亮点和挑战
 - 重复出现的主题
 - 未完成的意图
 - 情绪变化趋势
 
-如果某周没有周回顾文件，读取该周的日记文件补充。
+同时看 `INDEX.md` 的「待消化」区：挑 1~3 条 `status: raw` 的 insight 一起过，
+和用户确认后升级为 `digest`（这一步是用户的判断，不要替他决定）。
 
 ### 引导流程
 
@@ -105,26 +99,28 @@ notes/YYYY/MM/YYYY-MM-{周一到今天}.md
 
 ### 输出格式
 
-写入对应分类目录，如 `life/YYYY/MM/YYYY-MM-月回顾.md`，格式如下：
+写入 `review/YYYY/YYYY-MM-月回顾.md`，格式见 `templates/monthly-review.md`：
 
 ```markdown
+---
+date: {{date}}
+type: review
+tags: [回顾]
+---
+
 # {{YYYY年MM月}} 月回顾
 
-## 本月总览
+## 总览
 （2-3句话概括这个月的主基调）
 
-## 工作
-- 最有价值的事：
-- 关键决策/进展：
+## 最有价值的三件事
 
-## 生活
-- 值得记住的：
+## 反复出现的主题
 
-## 成长
-- 本月最大的认知变化：
+## 认知变化
 
 ## 下月方向
-- 一个核心意图：
+（一个核心意图）
 ```
 
 ---
@@ -139,3 +135,4 @@ notes/YYYY/MM/YYYY-MM-{周一到今天}.md
 如果用户在回顾时发现"这周记录很少"或"很多天是空的"，不要批评，可以说：
 > 「没关系，今天补一补也行。有没有这段时间印象最深的一件事？」
 
+回顾写完后，运行 `python3 scripts/index.py` 更新索引。
